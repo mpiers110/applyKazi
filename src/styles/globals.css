@@ -1,0 +1,161 @@
+/* ═══════════════════════════════════════
+   Apply Kazi Extension — Global Styles
+   All CSS variables + shared components
+═══════════════════════════════════════ */
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Figtree:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --bg: #0e0e10;
+  --surface: #16161a;
+  --surface2: #1e1e24;
+  --surface3: #26262f;
+  --border: rgba(255, 255, 255, 0.07);
+  --border2: rgba(255, 255, 255, 0.14);
+  --accent: #c8f06e;
+  --accent-dim: rgba(200, 240, 110, 0.12);
+  --accent-glow: rgba(200, 240, 110, 0.2);
+  --text: #f0efe8;
+  --text2: #9a9a8e;
+  --text3: #5a5a52;
+  --danger: #ff6b6b;
+  --danger-dim: rgba(255, 107, 107, 0.1);
+  --success: #6effa0;
+  --success-dim: rgba(110, 255, 160, 0.1);
+  --info: #6eb8ff;
+  --info-dim: rgba(110, 184, 255, 0.08);
+  --purple: #b794f4;
+  --purple-dim: rgba(183, 148, 244, 0.1);
+  --r: 12px;
+  --rs: 8px;
+  --fb: "Figtree", sans-serif;
+  --fd: "DM Serif Display", serif;
+  --fm: "DM Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--fb);
+  font-size: 14px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border2);
+}
+
+/* ── INPUTS ── */
+textarea,
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--rs);
+  color: var(--text);
+  font-family: var(--fb);
+  font-size: 13px;
+  line-height: 1.65;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+  outline: none;
+}
+textarea {
+  padding: 12px;
+  resize: vertical;
+}
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  padding: 0 11px;
+  height: 38px;
+}
+textarea:focus,
+input:focus {
+  border-color: rgba(200, 240, 110, 0.35);
+  box-shadow: 0 0 0 3px rgba(200, 240, 110, 0.06);
+}
+textarea::placeholder,
+input::placeholder {
+  color: var(--text3);
+}
+select {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--rs);
+  color: var(--text);
+  font-family: var(--fb);
+  font-size: 13px;
+  line-height: 1.65;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+  outline: none;
+  padding: 0 11px;
+  height: 38px;
+}
+select:focus {
+  border-color: rgba(200, 240, 110, 0.35);
+  box-shadow: 0 0 0 3px rgba(200, 240, 110, 0.06);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-fadeUp {
+  animation: fadeUp 0.2s ease;
+}
+
+/* ── PRINT ── */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

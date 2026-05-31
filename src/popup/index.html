@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apply Kazi</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0e0e10;
+        --surface: #16161a;
+        --surface2: #1e1e24;
+        --border: rgba(255, 255, 255, 0.07);
+        --border2: rgba(255, 255, 255, 0.14);
+        --accent: #c8f06e;
+        --accent-dim: rgba(200, 240, 110, 0.12);
+        --text: #f0efe8;
+        --text2: #9a9a8e;
+        --text3: #5a5a52;
+        --purple: #b794f4;
+        --purple-dim: rgba(183, 148, 244, 0.1);
+        --info: #6eb8ff;
+        --info-dim: rgba(110, 184, 255, 0.08);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        width: 280px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Figtree", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 16px 18px 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      .logo-word {
+        font-family: "DM Serif Display", serif;
+        font-size: 18px;
+        letter-spacing: -0.02em;
+      }
+      .logo-dot {
+        width: 7px;
+        height: 7px;
+        background: var(--accent);
+        border-radius: 50%;
+        margin-bottom: 2px;
+      }
+
+      .body {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .action-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-family: "Figtree", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.15s;
+        text-align: left;
+        width: 100%;
+      }
+      .action-btn:hover {
+        background: var(--surface2);
+        border-color: var(--border2);
+      }
+
+      .btn-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .btn-icon.green {
+        background: var(--accent-dim);
+      }
+      .btn-icon.purple {
+        background: var(--purple-dim);
+      }
+
+      .btn-label {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+      .btn-label-main {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .btn-label-sub {
+        font-size: 11px;
+        color: var(--text3);
+      }
+
+      .footer {
+        padding: 10px 14px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .footer-tip {
+        font-size: 11px;
+        color: var(--text3);
+      }
+      .settings-link {
+        font-size: 11px;
+        color: var(--text3);
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-family: "Figtree", sans-serif;
+        padding: 0;
+        transition: color 0.15s;
+      }
+      .settings-link:hover {
+        color: var(--text2);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <span class="logo-word">Apply Kazi</span>
+      <div class="logo-dot"></div>
+    </div>
+
+    <div class="body">
+      <button class="action-btn" id="open-email">
+        <div class="btn-icon green">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="#c8f06e"
+            stroke-width="1.6"
+          >
+            <path d="M2 4h12M2 8h8M2 12h5" />
+            <path
+              d="M12 10l3 2-3 2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <div class="btn-label">
+          <span class="btn-label-main">Write application email</span>
+          <span class="btn-label-sub">AI-crafted cover email</span>
+        </div>
+      </button>
+
+      <button class="action-btn" id="open-resume">
+        <div class="btn-icon purple">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="#b794f4"
+            stroke-width="1.6"
+          >
+            <rect x="2" y="1" width="12" height="14" rx="1.5" />
+            <path d="M5 5h6M5 8h6M5 11h4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="btn-label">
+          <span class="btn-label-main">Tailor my resume</span>
+          <span class="btn-label-sub">Match resume to this role</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="footer">
+      <span class="footer-tip">Opens in side panel</span>
+      <button class="settings-link" id="open-settings">⚙ Settings</button>
+    </div>
+
+    <script src="./scripts.js"></script>
+  </body>
+</html>
